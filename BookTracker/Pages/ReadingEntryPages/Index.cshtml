@@ -1,0 +1,72 @@
+@page
+@model BookTracker.Pages.ReadingEntryPages.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ReadingEntry[0].BookId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReadingEntry[0].Book)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReadingEntry[0].Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReadingEntry[0].DateStarted)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReadingEntry[0].DateFinished)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReadingEntry[0].Rating)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ReadingEntry[0].Notes)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.ReadingEntry) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.BookId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Book)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateStarted)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DateFinished)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Rating)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Notes)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

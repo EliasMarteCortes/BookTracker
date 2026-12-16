@@ -1,0 +1,65 @@
+@page
+@model BookTracker.Pages.ReadingEntryPages.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ReadingEntry</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ReadingEntry.Id" />
+            <div class="form-group">
+                <label asp-for="ReadingEntry.BookId" class="control-label"></label>
+                <input asp-for="ReadingEntry.BookId" class="form-control" />
+                <span asp-validation-for="ReadingEntry.BookId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReadingEntry.Book" class="control-label"></label>
+                <input asp-for="ReadingEntry.Book" class="form-control" />
+                <span asp-validation-for="ReadingEntry.Book" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReadingEntry.Status" class="control-label"></label>
+                <input asp-for="ReadingEntry.Status" class="form-control" />
+                <span asp-validation-for="ReadingEntry.Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReadingEntry.DateStarted" class="control-label"></label>
+                <input asp-for="ReadingEntry.DateStarted" class="form-control" />
+                <span asp-validation-for="ReadingEntry.DateStarted" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReadingEntry.DateFinished" class="control-label"></label>
+                <input asp-for="ReadingEntry.DateFinished" class="form-control" />
+                <span asp-validation-for="ReadingEntry.DateFinished" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReadingEntry.Rating" class="control-label"></label>
+                <input asp-for="ReadingEntry.Rating" class="form-control" />
+                <span asp-validation-for="ReadingEntry.Rating" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReadingEntry.Notes" class="control-label"></label>
+                <input asp-for="ReadingEntry.Notes" class="form-control" />
+                <span asp-validation-for="ReadingEntry.Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
