@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using BookTracker.Models;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BookTracker.Pages.ReadingEntryPages;
 
@@ -30,6 +31,7 @@ public class EditModel : PageModel
             return NotFound();
         }
         ReadingEntry = readingentry;
+        ViewData["BookId"] = new SelectList(_context.Book, "Id", "Title");
         return Page();
     }
 
@@ -39,6 +41,7 @@ public class EditModel : PageModel
     {
         if (!ModelState.IsValid)
         {
+            ViewData["BookId"] = new SelectList(_context.Book, "Id", "Title");
             return Page();
         }
 
