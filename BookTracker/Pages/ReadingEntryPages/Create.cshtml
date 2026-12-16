@@ -13,42 +13,40 @@
     <div class="col-md-4">
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="ReadingEntry.BookId" class="control-label"></label>
-                <input asp-for="ReadingEntry.BookId" class="form-control" />
+            <div class="form-group mb-3">
+                <label asp-for="ReadingEntry.BookId" class="control-label">Book</label>
+                <select asp-for="ReadingEntry.BookId" class="form-control" asp-items="ViewBag.BookId">
+                    <option value="">-- Select a book --</option>
+                </select>
                 <span asp-validation-for="ReadingEntry.BookId" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="ReadingEntry.Book" class="control-label"></label>
-                <input asp-for="ReadingEntry.Book" class="form-control" />
-                <span asp-validation-for="ReadingEntry.Book" class="text-danger"></span>
-            </div>
-            <div class="form-group">
+            <div class="form-group mb-3">
                 <label asp-for="ReadingEntry.Status" class="control-label"></label>
-                <input asp-for="ReadingEntry.Status" class="form-control" />
+                <select asp-for="ReadingEntry.Status" class="form-control"
+                        asp-items="Html.GetEnumSelectList<BookTracker.Models.ReadingStatus>()"></select>
                 <span asp-validation-for="ReadingEntry.Status" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group mb-3">
                 <label asp-for="ReadingEntry.DateStarted" class="control-label"></label>
                 <input asp-for="ReadingEntry.DateStarted" class="form-control" />
                 <span asp-validation-for="ReadingEntry.DateStarted" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group mb-3">
                 <label asp-for="ReadingEntry.DateFinished" class="control-label"></label>
                 <input asp-for="ReadingEntry.DateFinished" class="form-control" />
                 <span asp-validation-for="ReadingEntry.DateFinished" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group mb-3">
                 <label asp-for="ReadingEntry.Rating" class="control-label"></label>
                 <input asp-for="ReadingEntry.Rating" class="form-control" />
                 <span asp-validation-for="ReadingEntry.Rating" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group mb-3">
                 <label asp-for="ReadingEntry.Notes" class="control-label"></label>
                 <input asp-for="ReadingEntry.Notes" class="form-control" />
                 <span asp-validation-for="ReadingEntry.Notes" class="text-danger"></span>
             </div>
-            <div class="form-group">
+            <div class="form-group mt-3">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
         </form>
