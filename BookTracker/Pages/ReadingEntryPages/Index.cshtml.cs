@@ -18,6 +18,6 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        ReadingEntry = await _context.ReadingEntry.ToListAsync();
+        ReadingEntry = await _context.ReadingEntry.Include(r => r.Book).ToListAsync();
     }
 }

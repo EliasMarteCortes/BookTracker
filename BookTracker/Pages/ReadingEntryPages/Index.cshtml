@@ -2,10 +2,10 @@
 @model BookTracker.Pages.ReadingEntryPages.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Reading Entries";
 }
 
-<h1>Index</h1>
+<h1>Reading Entries</h1>
 
 <p>
     <a asp-page="Create">Create New</a>
@@ -13,12 +13,7 @@
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.ReadingEntry[0].BookId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ReadingEntry[0].Book)
-            </th>
+            <th>Book</th>
             <th>
                 @Html.DisplayNameFor(model => model.ReadingEntry[0].Status)
             </th>
@@ -41,10 +36,7 @@
 @foreach (var item in Model.ReadingEntry) {
         <tr>
             <td>
-                @Html.DisplayFor(model => item.BookId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Book)
+                @item.Book?.Title
             </td>
             <td>
                 @Html.DisplayFor(model => item.Status)
