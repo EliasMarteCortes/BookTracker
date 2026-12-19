@@ -25,3 +25,23 @@ else
         }
     </ul>
 }
+
+<h2 class="h4">Want to Read (@Model.WantToRead.Count)</h2>
+@if (Model.WantToRead.Count == 0)
+{
+    <p class="text-muted">Your reading list is empty.</p>
+}
+else
+{
+    <ul class="list-group mb-4">
+        @foreach (var entry in Model.WantToRead)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>@entry.Book?.Title</strong> by @entry.Book?.Author
+                </div>
+                <a asp-page="/ReadingEntryPages/Edit" asp-route-id="@entry.Id">Edit</a>
+            </li>
+        }
+    </ul>
+}
