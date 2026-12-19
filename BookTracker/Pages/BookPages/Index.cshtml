@@ -2,10 +2,10 @@
 @model BookTracker.Pages.BookPages.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Books";
 }
 
-<h1>Index</h1>
+<h1>Books</h1>
 
 <p>
     <a asp-page="Create">Create New</a>
@@ -20,13 +20,7 @@
                 @Html.DisplayNameFor(model => model.Book[0].Author)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Book[0].CoverUrl)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Book[0].PageCount)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Book[0].OpenLibraryKey)
+                Pages
             </th>
             <th></th>
         </tr>
@@ -41,13 +35,7 @@
                 @Html.DisplayFor(model => item.Author)
             </td>
             <td>
-                @Html.DisplayFor(model => item.CoverUrl)
-            </td>
-            <td>
                 @Html.DisplayFor(model => item.PageCount)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.OpenLibraryKey)
             </td>
             <td>
                 <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
