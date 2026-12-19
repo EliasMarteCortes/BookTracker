@@ -14,11 +14,17 @@ namespace BookTracker.Pages
             _context = context;
         }
 
-        public List<ReadingEntry> Entries { get; set; } = new();
+        public List<ReadingEntry> Reading { get; set; } = new();
+        public List<ReadingEntry> WantToRead { get; set; } = new();
+        public List<ReadingEntry> Finished { get; set; } = new();
 
         public async Task OnGetAsync()
         {
-            Entries = await _context.ReadingEntry.Include(e => e.Book).ToListAsync();
+            var entries = await _context.ReadingEntry.Include(e => e.Book).ToListAsync();
+
+            Reading = entries.Where(e => e.Status == ReadingStatus.Reading).ToList();
+            WantToRead = entries.Where(e => e.Status == ReadingStatus.WantToRead).ToList();
+            Finished = entries.Where(e => e.Status == ReadingStatus.Finished).OrderByDescending(e => e.DateFinished).ToList();
         }
     }
 }
