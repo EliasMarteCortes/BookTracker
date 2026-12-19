@@ -13,14 +13,17 @@ namespace BookTracker.Models
     {
         public int Id { get; set; }
 
+        [Display(Name = "Book")]
         public int BookId { get; set; }
         public Book? Book { get; set; }
 
         public ReadingStatus Status { get; set; }
 
+        [Display(Name = "Date Started")]
         [DataType(DataType.Date)]
         public DateTime? DateStarted { get; set; }
 
+        [Display(Name = "Date Finished")]
         [DataType(DataType.Date)]
         public DateTime? DateFinished { get; set; }
 
