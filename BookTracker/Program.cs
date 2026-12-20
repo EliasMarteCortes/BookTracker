@@ -7,6 +7,12 @@ builder.Services.AddDbContext<BookTrackerContext>(options => options.UseSqlServe
 // Add services to the container.
 builder.Services.AddRazorPages();
 
+builder.Services.AddHttpClient("OpenLibrary", client =>
+{
+    client.BaseAddress = new Uri("https://openlibrary.org/");
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("BookTracker/1.0 (student project)");
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
