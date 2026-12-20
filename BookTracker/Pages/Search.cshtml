@@ -20,10 +20,26 @@
 else if (!string.IsNullOrWhiteSpace(Model.Query))
 {
     <p>Found @Model.Results.Count results for <strong>@Model.Query</strong>:</p>
-    <ul>
+    <ul class="list-group">
         @foreach (var book in Model.Results)
         {
-            <li>@book.Title</li>
+            <li class="list-group-item">
+                <strong>@book.Title</strong>
+                @if (book.AuthorName != null)
+                {
+                    <span> by @string.Join(", ", book.AuthorName)</span>
+                }
+                <div class="small text-muted">
+                    @if (book.FirstPublishYear != null)
+                    {
+                        <span>First published @book.FirstPublishYear</span>
+                    }
+                    @if (book.PageCount != null)
+                    {
+                        <span> · @book.PageCount pages</span>
+                    }
+                </div>
+            </li>
         }
     </ul>
 }
