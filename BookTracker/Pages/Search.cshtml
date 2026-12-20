@@ -23,21 +23,35 @@ else if (!string.IsNullOrWhiteSpace(Model.Query))
     <ul class="list-group">
         @foreach (var book in Model.Results)
         {
-            <li class="list-group-item">
-                <strong>@book.Title</strong>
-                @if (book.AuthorName != null)
+            <li class="list-group-item d-flex align-items-start gap-3">
+                @if (book.CoverId != null)
                 {
-                    <span> by @string.Join(", ", book.AuthorName)</span>
+                    <img src="https://covers.openlibrary.org/b/id/@(book.CoverId)-S.jpg"
+                         alt="Cover of @book.Title" width="45" />
                 }
-                <div class="small text-muted">
-                    @if (book.FirstPublishYear != null)
+                else
+                {
+                    <div class="bg-light border text-muted small d-flex align-items-center justify-content-center"
+                         style="width:45px; height:68px;">
+                        No cover
+                    </div>
+                }
+                <div>
+                    <strong>@book.Title</strong>
+                    @if (book.AuthorName != null)
                     {
-                        <span>First published @book.FirstPublishYear</span>
+                        <span> by @string.Join(", ", book.AuthorName)</span>
                     }
-                    @if (book.PageCount != null)
-                    {
-                        <span> · @book.PageCount pages</span>
-                    }
+                    <div class="small text-muted">
+                        @if (book.FirstPublishYear != null)
+                        {
+                            <span>First published @book.FirstPublishYear</span>
+                        }
+                        @if (book.PageCount != null)
+                        {
+                            <span> · @book.PageCount pages</span>
+                        }
+                    </div>
                 </div>
             </li>
         }
