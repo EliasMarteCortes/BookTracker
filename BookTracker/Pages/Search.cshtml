@@ -13,7 +13,17 @@
     </div>
 </form>
 
-@if (!string.IsNullOrWhiteSpace(Model.Query))
+@if (Model.ErrorMessage != null)
 {
-    <p>You searched for: <strong>@Model.Query</strong></p>
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+else if (!string.IsNullOrWhiteSpace(Model.Query))
+{
+    <p>Found @Model.Results.Count results for <strong>@Model.Query</strong>:</p>
+    <ul>
+        @foreach (var book in Model.Results)
+        {
+            <li>@book.Title</li>
+        }
+    </ul>
 }
