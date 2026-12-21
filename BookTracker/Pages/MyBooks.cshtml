@@ -17,12 +17,25 @@ else
         @foreach (var entry in Model.Reading)
         {
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <div>
-                    <strong>@entry.Book?.Title</strong> by @entry.Book?.Author
-                    @if (entry.DateStarted != null)
+                <div class="d-flex align-items-center gap-3">
+                    @if (entry.Book?.CoverUrl != null)
                     {
-                        <div class="small text-muted">Started @entry.DateStarted.Value.ToShortDateString()</div>
+                        <img src="@entry.Book.CoverUrl" alt="Cover of @entry.Book.Title" width="60" />
                     }
+                    else
+                    {
+                        <div class="bg-light border text-muted small d-flex align-items-center justify-content-center"
+                             style="width:60px; height:90px;">
+                            No cover
+                        </div>
+                    }
+                    <div>
+                        <strong>@entry.Book?.Title</strong> by @entry.Book?.Author
+                        @if (entry.DateStarted != null)
+                        {
+                            <div class="small text-muted">Started @entry.DateStarted.Value.ToShortDateString()</div>
+                        }
+                    </div>
                 </div>
                 <a asp-page="/ReadingEntryPages/Edit" asp-route-id="@entry.Id">Edit</a>
             </li>
