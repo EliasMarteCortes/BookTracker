@@ -9,11 +9,11 @@ namespace BookTracker.Models
         Reading,
         Finished
     }
-    public class ReadingEntry
+    public class ReadingEntry : IValidatableObject
     {
         public int Id { get; set; }
 
-        [Display(Name = "Book")]
+        [Display(Name = "Book")]    
         public int BookId { get; set; }
         public Book? Book { get; set; }
 
@@ -30,5 +30,15 @@ namespace BookTracker.Models
         [Range(1, 5, ErrorMessage = "Rating must be between 1 and 5.")]
         public int? Rating { get; set; }
         public string? Notes { get; set; }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (DateStarted != null && DateFinished != null && DateFinished < DateStarted)
+            {
+                yield return new ValidationResult(
+                    "Date Finished can't be before Date Started.",
+                    new[] { nameof(DateFinished) });
+            }
+        }
     }
 }
