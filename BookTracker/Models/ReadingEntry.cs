@@ -39,6 +39,13 @@ namespace BookTracker.Models
                     "Date Finished can't be before Date Started.",
                     new[] { nameof(DateFinished) });
             }
+
+            if (Status == ReadingStatus.WantToRead && (DateStarted != null || DateFinished != null))
+            {
+                yield return new ValidationResult(
+                    "A book you want to read can't have start or finish dates.",
+                    new[] { nameof(Status) });
+            }
         }
     }
 }
