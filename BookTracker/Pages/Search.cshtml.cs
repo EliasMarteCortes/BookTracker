@@ -44,5 +44,38 @@ namespace BookTracker.Pages
                 ErrorMessage = "Couldn't reach Open Library. Please try again.";
             }
         }
+
+        public async Task<IActionResult> OnPostAddAsync(string key, string title, string? author, int? coverId, int? pageCount)
+        {
+            var book = await _context.Book.FirstOrDefaultAsync(b => b.OpenLibraryKey == key);
+
+            if (book == null)
+            {
+                book = new Book
+                {
+                    Title = title,
+                    Author = author ?? "Unknown",
+                    CoverUrl = coverId != null ? $"https://covers.openlibrary.org/b/id/{coverId}-M.jpg" : null,
+                    PageCount = pageCount,
+                    OpenLibraryKey = key
+                };
+                _context.Book.Add(book);
+                await _context.SaveChangesAsync();
+            }
+
+            bool alreadyOnList = await _context.ReadingEntry.AnyAsync(r => r.BookId == book.Id);
+
+            if (!alreadyOnList)
+            {
+                _context.ReadingEntry.Add(new ReadingEntry
+                {
+                    BookId = book.Id,
+                    Status = ReadingStatus.WantToRead
+                });
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToPage(new { Query });
+        }
     }
 }
