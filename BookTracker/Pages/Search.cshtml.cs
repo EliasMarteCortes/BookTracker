@@ -75,6 +75,8 @@ namespace BookTracker.Pages
                 await _context.SaveChangesAsync();
             }
 
+            TempData["Message"] = alreadyOnList ? $"\"{title}\" is already in My Books." : $"Added \"{title}\" to Want to Read.";
+
             return RedirectToPage(new { Query });
         }
     }
