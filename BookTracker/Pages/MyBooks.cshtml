@@ -87,17 +87,30 @@ else
         @foreach (var entry in Model.Finished)
         {
             <li class="list-group-item d-flex justify-content-between align-items-center">
-                <div>
-                    <strong>@entry.Book?.Title</strong> by @entry.Book?.Author
-                    <div class="small text-muted">
-                        @if (entry.DateFinished != null)
-                        {
-                            <span>Finished @entry.DateFinished.Value.ToShortDateString()</span>
-                        }
-                        @if (entry.Rating != null)
-                        {
-                            <span> - Rating: @entry.Rating/5</span>
-                        }
+                <div class="d-flex align-items-center gap-3">
+                    @if (entry.Book?.CoverUrl != null)
+                    {
+                        <img src="@entry.Book.CoverUrl" alt="Cover of @entry.Book.Title" width="60" />
+                    }
+                    else
+                    {
+                        <div class="bg-light border text-muted small d-flex align-items-center justify-content-center"
+                             style="width:60px; height:90px;">
+                            No cover
+                        </div>
+                    }
+                    <div>
+                        <strong>@entry.Book?.Title</strong> by @entry.Book?.Author
+                        <div class="small text-muted">
+                            @if (entry.DateFinished != null)
+                            {
+                                <span>Finished @entry.DateFinished.Value.ToShortDateString()</span>
+                            }
+                            @if (entry.Rating != null)
+                            {
+                                <span> - Rating: @entry.Rating/5</span>
+                            }
+                        </div>
                     </div>
                 </div>
                 <a asp-page="/ReadingEntryPages/Edit" asp-route-id="@entry.Id">Edit</a>
