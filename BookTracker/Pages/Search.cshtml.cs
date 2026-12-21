@@ -2,16 +2,19 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Net.Http.Json;
 using BookTracker.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookTracker.Pages
 {
     public class SearchModel : PageModel
     {
         private readonly IHttpClientFactory _httpClientFactory;
+        private readonly BookTrackerContext _context;
 
-        public SearchModel(IHttpClientFactory httpClientFactory)
+        public SearchModel(IHttpClientFactory httpClientFactory, BookTrackerContext context)
         {
             _httpClientFactory = httpClientFactory;
+            _context = context;
         }
 
         [BindProperty(SupportsGet = true)]
