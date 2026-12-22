@@ -108,7 +108,7 @@ else
                             }
                             @if (entry.Rating != null)
                             {
-                                <span> - Rating: @entry.Rating/5</span>
+                                <span>@(entry.DateFinished != null ? " - " : "")Rating: @entry.Rating/5</span>
                             }
                         </div>
                     </div>
