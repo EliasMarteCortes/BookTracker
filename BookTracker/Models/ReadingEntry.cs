@@ -46,6 +46,13 @@ namespace BookTracker.Models
                     "A book you want to read can't have start or finish dates.",
                     new[] { nameof(Status) });
             }
+
+            if (Status != ReadingStatus.Finished && DateFinished != null)
+            {
+                yield return new ValidationResult(
+                    "Only finished books can have a finish date.",
+                    new[] { nameof(DateFinished) });
+            }
         }
     }
 }
